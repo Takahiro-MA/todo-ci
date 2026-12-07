@@ -11,3 +11,12 @@ def complete_task(tasks, title):
             task["done"] = True
             return True
     return False
+
+
+def count_overdue(tasks, today):
+    """期限を過ぎていて、まだ終わっていないタスクの数を返す。"""
+    count = 0
+    for task in tasks:
+        if task["due"] is not None and task["due"] < today and not task["done"]:
+            count += 1
+    return count
